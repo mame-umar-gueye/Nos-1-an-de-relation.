@@ -12,11 +12,11 @@
 <body>
     <div id="title-principale">
         <h1>Nos corps sont à des kilomètres de distance</h1>
-        <p>Mais nos cœurs cohabitent depuis plus d'une année</p>
+        <p>Mais nos <strong>cœurs</strong> cohabitent depuis plus d'une année</p>
     </div>
 
-    <div class="petite-text">
-        <p>I L<span><i class="fa-solid fa-heart"></i></span>VE YOU !</p>
+    <div class="petite-text" id="love-button">
+        <p id="love-text">I L<span><i class="fa-solid fa-heart"></i></span>VE YOU ! (Clique ici ❤️)</p>
     </div>
 
     <div class="photo-accueil">
@@ -55,7 +55,32 @@
         </div>
     </div>
     
-    <div class="poeme">
+    <div class="envelope-wrapper" id="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="envelope-content">
+            <div class="heart-seal">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3>Une lettre secrète pour toi, Mon amour... 💌</h3>
+            <p class="envelope-hint">Clique pour briser le sceau et ouvrir</p>
+        </div>
+    </div>
+
+    <!-- Le Coffre-fort mystère (caché par défaut) -->
+    <div class="padlock-wrapper hidden-padlock" id="padlock-box">
+        <div class="padlock-icon">
+            <i class="fa-solid fa-lock" id="lock-icon"></i>
+        </div>
+        <h3>Coffre-fort mystère 🔐</h3>
+        <p>Entre notre date secrète pour déverrouiller la lettre :</p>
+        <div class="input-group">
+            <input type="password" id="secret-code" placeholder="Mot de passe..." />
+            <button id="unlock-btn">Ouvrir</button>
+        </div>
+        <p id="error-msg" class="error-text"></p>
+    </div>
+    
+    <div class="poeme hidden-poem" id="poeme-content">
         <div class="title">
             <h3>À la personne avec qui j'ai décidé de passer le restant de mes jours...</h3>
             <p>
@@ -142,9 +167,11 @@
     </div>
 
     <div class="diaporama">
-        <h2>Une année de souvenirs avec toi</h2>
-        
-        <div class="slideshow-container">
+        <h2>Une année de souvenirs avec toi 📸</h2>
+        <p class="polaroid-hint">Touche une photo pour découvrir la suivante ✨</p>
+    
+        <div class="slideshow-container" id="polaroid-stack">
+            <!-- Laisse TOUTES tes images ici exactement comme elles étaient -->
             <img class="mySlides fade" src="image/Photo-70.jpg" alt="Notre premier souvenir">
             <img class="mySlides fade" src="image/Photo-0.jpg" alt="Un autre beau moment">
             <img class="mySlides fade" src="image/Photo-01.jpg" alt="Un autre beau moment">

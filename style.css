@@ -34,12 +34,45 @@ body {
     border-radius: 10px;
     justify-content: center;
     border: 1px solid #faeede;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+}
+
+.petite-text:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(237, 37, 78, 0.3);
+    border-color: #ED254E;
 }
 
 .petite-text p {
     background-color: #ED254E;
     padding: 0.5em;
     border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+/* --- ANIMATION DES CŒURS VOLANTS --- */
+.floating-heart {
+    position: fixed;
+    color: #ED254E;
+    font-size: 1.5rem;
+    animation: flyUp 1.2s ease-out forwards;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-130px) scale(1.4);
+        opacity: 0;
+    }
 }
 
 .photo-accueil {
@@ -113,6 +146,7 @@ h2 {
     padding: 2em 0;
     border-radius: 10px;
     border: 1px solid #faeede;
+    transition: all 0.8s ease;
 }
 
 .title {
@@ -136,42 +170,274 @@ h2 {
     padding: 1em;
     display: flex;
     flex-direction: column;
-    gap: 1em;
+    gap: 1.5em;
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
+.envelope-wrapper {
+    background: linear-gradient(135deg, #001f26, #002A32);
+    width: 85%;
+    max-width: 500px;
+    margin: 2em auto;
+    padding: 3em 2em;
+    border-radius: 15px;
+    border: 2px dashed #ED254E;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(237, 37, 78, 0.25);
+    border-color: #faeede;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(237, 37, 78, 0.25);
+    border-color: #faeede;
+}
+
+.heart-seal {
+    font-size: 2.5rem;
+    color: #ED254E;
+    margin-bottom: 0.5em;
+    animation: pulseHeart 1.5s infinite;
+}
+
+@keyframes pulseHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.envelope-wrapper h3 {
+    color: #faeede;
+    font-size: 1.25rem;
+    margin-bottom: 0.5em;
+}
+
+.envelope-hint {
+    color: #ED254E;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Classes pour gérer l'affichage dynamique */
+.hidden-poem {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.show-poem {
+    display: block;
+    animation: unfoldPoem 0.8s forwards ease-out;
+}
+
+@keyframes unfoldPoem {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Styles du Cadenas --- */
+.hidden-padlock {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.show-padlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: unfoldPoem 0.8s forwards ease-out; /* Réutilise ton animation existante */
+}
+
+.padlock-wrapper {
+    background: linear-gradient(135deg, #001f26, #002A32);
+    width: 85%;
+    max-width: 400px;
+    margin: 2em auto;
+    padding: 2em;
+    border-radius: 15px;
+    border: 2px solid #ED254E;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.padlock-icon {
+    font-size: 3rem;
+    color: #ED254E;
+    margin-bottom: 0.5em;
+    transition: color 0.3s ease;
+}
+
+.padlock-wrapper h3 {
+    color: #faeede;
+    margin-bottom: 0.5em;
+}
+
+.padlock-wrapper p {
+    color: #faeede;
+    font-size: 0.95rem;
+    margin-bottom: 1.5em;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+.padlock-wrapper input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #faeede;
+    background: #001f26;
+    color: #faeede;
+    font-size: 1rem;
+    text-align: center;
+    width: 60%;
+    outline: none;
+}
+
+.padlock-wrapper input:focus {
+    border-color: #ED254E;
+}
+
+.padlock-wrapper button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background: #ED254E;
+    color: #faeede;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.padlock-wrapper button:hover {
+    background: #faeede;
+    color: #ED254E;
+}
+
+.padlock-wrapper button:active {
+    transform: scale(0.95);
+}
+
+.error-text {
+    color: #ED254E !important;
+    font-size: 0.85rem;
+    margin-top: 15px;
+    height: 15px;
+    font-weight: bold;
+}
+
+/* Animation quand le code est faux */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+}
+
+.shake-animation {
+    animation: shake 0.4s ease-in-out;
+    border-color: red !important;
+}
+
+/* --- SECTION GALERIE POLAROÏD --- */
 .diaporama {
     background-color: #002A32;
     width: 90%;
-    margin: 1em auto;
+    margin: 2em auto;
     border-radius: 10px;
-    min-height: 20em;
-    display: flex;
-    flex-direction: column;
-    gap: 2em;
-    text-align: center;
-    padding: 2em 0 0;
+    padding: 2em 1em 4em 1em; /* Un peu plus d'espace en bas */
     border: 1px solid #faeede;
+    text-align: center;
+    overflow: hidden; /* Empêche les photos qui s'envolent de déborder de l'écran */
 }
 
-.slideshow-container { 
-    width: 100%;
-    border-radius: 10px;
+.diaporama h2 {
+    color: #ED254E;
+    margin-bottom: 0.2em;
 }
-.mySlides { 
-    display: none;
+
+.polaroid-hint {
+    color: #faeede;
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-bottom: 3em;
+    opacity: 0.8;
+}
+
+/* Le conteneur de la pile */
+.slideshow-container {
+    position: relative;
+    width: 260px; /* Taille idéale pour mobile et PC */
+    height: 600px;
+    margin: 0 auto;
+}
+
+/* Le style magique du cadre Polaroïd généré par Javascript */
+.polaroid {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    aspect-ratio: 4/9;
+    height: 100%;
+    background-color: #fff;
+    padding: 10px 10px 45px 10px; /* Bordure blanche, plus large en bas */
+    border-radius: 4px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.polaroid:hover {
+    box-shadow: 0 12px 30px rgba(237, 37, 78, 0.4); /* Légère lueur rouge au survol */
+}
+
+/* L'image à l'intérieur du Polaroïd */
+.polaroid img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 0 0 10px 10px;
+    border-radius: 2px;
 }
 
-.fade { 
-    animation: fadeEffect 2s; 
+/* --- ANIMATION : LA PHOTO S'ENVOLE --- */
+.fly-away {
+    animation: swipeOut 0.5s forwards ease-in-out;
+    pointer-events: none; /* Empêche de recliquer dessus pendant qu'elle vole */
 }
-        
-@keyframes fadeEffect { 
-    from { opacity: 0.2 } 
-    to { opacity: 1 } 
+
+@keyframes swipeOut {
+    0% {
+        transform: rotate(var(--rot)) translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: rotate(25deg) translate(150px, -50px) scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: rotate(45deg) translate(300px, 100px) scale(0.9);
+        opacity: 0;
+    }
 }
 
 footer {

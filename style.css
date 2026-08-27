@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ED254E;
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    min-height: 100vh;
+}
+
+#title-principale {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5em;
+    margin-top: 2em;
+    width: 90%;
+    margin: 1em auto;
+}
+
+#title-principale p {
+    font-weight: 200;
+}
+
+.petite-text {
+    background-color: #002A32;
+    width: 90%;
+    display: flex;
+    margin: 2em auto;
+    padding: 2em;
+    border-radius: 10px;
+    justify-content: center;
+    border: 1px solid #faeede;
+}
+
+.petite-text p {
+    background-color: #ED254E;
+    padding: 0.5em;
+    border-radius: 10px;
+}
+
+.photo-accueil {
+    background-color: #002A32;
+    width: 90%;
+    border-radius: 10px;
+    margin: 2em auto;
+    height: 95vh;
+    border: 1px solid #faeede;
+}
+
+.counter-container {
+    background: #002A32;
+    margin: 1em auto;
+    width: 90%;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 37.5em;
+    border: 1px solid #faeede;
+    padding: 2em 0;
+}
+
+h2 {
+    color: #ED254E;
+    margin-bottom: 5px;
+    font-size: 2em;
+}
+
+.subtitle {
+    color: #ED254E;
+    font-size: 0.9em;
+    margin-bottom: 30px;
+    font-weight: 200;
+}
+
+.time-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.time-card {
+    background: #ED254E;
+    padding: 20px 15px;
+    border-radius: 0.75em;
+    min-width: 5em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-card span:not(.label) {
+    font-size: 32px;
+    font-weight: bold;
+    color: #002A32;
+}
+
+.label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #002A32;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.poeme {
+    background-color: #002A32;
+    width: 90%;
+    margin: 1em auto;
+    padding: 2em 0;
+    border-radius: 10px;
+    border: 1px solid #faeede;
+}
+
+.title {
+    color: #ED254E;
+    width: 90%;
+    margin: 1em auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5em;
+    border-radius: 10px;
+    padding: 1em;
+}
+
+.poeme-text {
+    color: #ED254E;
+    width: 90%;
+    margin: 1em auto;
+    text-align: center;
+    border-radius: 10px;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.diaporama {
+    background-color: #002A32;
+    width: 90%;
+    margin: 1em auto;
+    border-radius: 10px;
+    min-height: 20em;
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    text-align: center;
+    padding: 2em 0 0;
+    border: 1px solid #faeede;
+}
+
+.slideshow-container { 
+    width: 100%;
+    border-radius: 10px;
+}
+.mySlides { 
+    display: none;
+    width: 100%;
+    aspect-ratio: 4/9;
+    object-fit: cover;
+    border-radius: 0 0 10px 10px;
+}
+
+.fade { 
+    animation: fadeEffect 2s; 
+}
+        
+@keyframes fadeEffect { 
+    from { opacity: 0.2 } 
+    to { opacity: 1 } 
+}
+
+footer {
+    background-color: #002A32;
+    color: #ED254E;
+    text-align: center;
+    margin: 1em auto;
+    padding: 1em;
+}
